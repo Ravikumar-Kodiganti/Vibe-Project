@@ -1,0 +1,164 @@
+<div class="min-vh-100 d-flex justify-content-center align-items-center bg-gradient px-3 py-4">
+  <div class="card shadow-lg border-0 rounded-4 w-100" style="max-width: 520px; max-height: 90vh;">
+    <div class="card-body p-4 p-md-5 no-scrollbar">
+      <h2 class="text-center mb-4 fw-bold text-primary">
+        <i class="fas fa-user-plus me-2"></i> Join Us Today
+      </h2>
+
+      <!-- Messages -->
+      @if (successMessage) {
+        <div class="alert alert-success text-center mb-4">
+          {{ successMessage }}
+        </div>
+      }
+
+      @if (errorMessage) {
+        <div class="alert alert-danger text-center mb-4">
+          {{ errorMessage }}
+        </div>
+      }
+
+      @if (isLoading) {
+        <div class="text-center mb-4">
+          <div class="spinner-border text-primary" role="status"></div>
+          <p class="mt-2">Creating your profile...</p>
+        </div>
+      }
+
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="text-center">
+
+        <!-- Username -->
+<div class="mb-4">
+  <label class="form-label fw-semibold d-block">
+    <i class="fas fa-user-tag me-2 text-muted"></i> Username
+  </label>
+  <input 
+    type="text" 
+    class="form-control form-control-lg rounded-pill light-blue-border" 
+    formControlName="username"
+    placeholder="Choose a unique username" 
+  />
+  @if (signupForm.get('username')?.invalid && signupForm.get('username')?.touched) {
+    <div class="text-danger mt-1 small">Username is required.</div>
+  }
+</div>
+
+<!-- Email -->
+<div class="mb-4">
+  <label class="form-label fw-semibold d-block">
+    <i class="fas fa-envelope me-2 text-muted"></i> Email
+  </label>
+  <input 
+    type="email" 
+    class="form-control form-control-lg rounded-pill light-blue-border" 
+    formControlName="email"
+    placeholder="Enter your email" 
+  />
+  @if (signupForm.get('email')?.invalid && signupForm.get('email')?.touched) {
+    <div class="text-danger mt-1 small">Valid email is required.</div>
+  }
+</div>
+
+        <!-- Name -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold d-block"><i class="fas fa-user me-2 text-muted"></i>Name</label>
+          <input type="text" class="form-control form-control-lg rounded-pill light-blue-border" formControlName="name" placeholder="Enter your full name" />
+          @if (signupForm.get('name')?.invalid && signupForm.get('name')?.touched) {
+            <div class="text-danger mt-1 small">Name must be between 4 and 50 characters.</div>
+          }
+        </div>
+
+        <!-- Gender -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold d-block"><i class="fas fa-venus-mars me-2 text-muted"></i>Gender</label>
+          <div class="d-flex justify-content-center gap-4 flex-wrap">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" value="male" formControlName="gender" id="gender-male" />
+              <label class="form-check-label" for="gender-male">Male</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" value="female" formControlName="gender" id="gender-female" />
+              <label class="form-check-label" for="gender-female">Female</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" value="others" formControlName="gender" id="gender-others" />
+              <label class="form-check-label" for="gender-others">Others</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold d-block"><i class="fas fa-calendar-alt me-2 text-muted"></i>Date of Birth</label>
+          <input type="date" class="form-control form-control-lg rounded-pill light-blue-border" formControlName="dob" />
+        </div>
+
+        <!-- Locality -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold d-block"><i class="fas fa-map-marker-alt me-2 text-muted"></i>Locality</label>
+          <textarea class="form-control rounded-4 light-blue-border" formControlName="locality" rows="2" placeholder="Your city/area..."></textarea>
+          @if (signupForm.get('locality')?.invalid && signupForm.get('locality')?.touched) {
+            <div class="text-danger mt-1 small">Locality must be at least 20 characters.</div>
+          }
+        </div>
+
+        <!-- Let Them Know -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold d-block"><i class="fas fa-info-circle me-2 text-muted"></i>Let Them Know</label>
+          <textarea class="form-control rounded-4 light-blue-border" formControlName="letThemKnow" rows="3" placeholder="Tell us something special about you..."></textarea>
+          @if (signupForm.get('letThemKnow')?.invalid && signupForm.get('letThemKnow')?.touched) {
+            <div class="text-danger mt-1 small">Please write at least 25 characters.</div>
+          }
+        </div>
+
+        <!-- Hobbies, Interests, Goals -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <label class="form-label fw-semibold d-block"><i class="fas fa-heart me-2 text-muted"></i>Hobbies</label>
+            <input type="text" class="form-control rounded-pill light-blue-border" formControlName="hobbies" placeholder="e.g. Reading, Travel" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold d-block"><i class="fas fa-star me-2 text-muted"></i>Interests</label>
+            <input type="text" class="form-control rounded-pill light-blue-border" formControlName="interests" placeholder="e.g. Tech, Music" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold d-block"><i class="fas fa-bullseye me-2 text-muted"></i>Goals</label>
+            <input type="text" class="form-control rounded-pill light-blue-border" formControlName="goals" placeholder="e.g. Learn coding" />
+          </div>
+        </div>
+
+        <!-- Free Hours -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold d-block"><i class="fas fa-clock me-2 text-muted"></i>Free Hours</label>
+          <div class="row g-3 justify-content-center">
+            <div class="col-5">
+              <input type="time" class="form-control rounded-pill light-blue-border" formControlName="freeHoursFrom" />
+            </div>
+            <div class="col-auto d-flex align-items-center">
+              <span class="fw-bold">to</span>
+            </div>
+            <div class="col-5">
+              <input type="time" class="form-control rounded-pill light-blue-border" formControlName="freeHoursTo" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Already have account? -->
+<div class="text-center mt-3 mb-3 login-text">
+  Already vibing? 
+  <a (click)="goToLogin()" class="login-link">Login here</a>
+</div>
+``
+
+        <!-- Submit Button -->
+        <button 
+          type="submit" 
+          class="btn btn-primary btn-lg w-100 rounded-pill mt-3 fw-bold"
+          [disabled]="signupForm.invalid || isLoading">
+          <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+          {{ isLoading ? 'Creating Profile...' : 'Create Profile & Continue' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="feed">
+  <h3>Connections' Vibes</h3>
+  <div class="vibe-card" *ngFor="let vibe of connectionsVibes">
+    <div class="header">
+      <img [src]="vibe.user.avatar" alt="avatar" class="avatar" />
+      <div>
+        <strong>{{ vibe.user.name }}</strong>
+        <span class="connected">Connected</span>
+      </div>
+    </div>
+    <p>{{ vibe.text }}</p>
+    <img *ngIf="vibe.image" [src]="vibe.image" alt="vibe image" class="vibe-image" />
+    <div class="actions">
+      <button (click)="like(vibe)">Like</button>
+      <button (click)="comment(vibe)">Comment</button>
+    </div>
+  </div>
+</div>

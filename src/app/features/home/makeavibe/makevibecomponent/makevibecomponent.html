@@ -1,0 +1,111 @@
+<!-- Floating Action Button -->
+<button 
+  class="fab" 
+  (click)="toggleForm()"
+  aria-label="Create new vibe"
+  title="Make a Vibe">
+  +
+</button>
+
+<!-- Overlay / Modal -->
+<div class="vibe-modal-overlay" *ngIf="showForm" (click)="toggleForm()">
+  <div class="vibe-modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Create a Vibe</h3>
+      <button class="close-btn" (click)="toggleForm()" aria-label="Close">
+        ×
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Text area -->
+      <textarea 
+        [(ngModel)]="form.text"
+        placeholder="What's the vibe today? Share your thoughts, moment, or idea..."
+        rows="5"
+        maxlength="500"
+        class="vibe-textarea"
+      ></textarea>
+      <div class="char-counter">{{ charCount }}/500</div>
+
+      <!-- Media preview + upload -->
+      <div class="media-section">
+        <div class="preview-container" *ngIf="form.mediaPreview">
+          <!-- Image preview -->
+          <img 
+            *ngIf="form.mediaFile && form.mediaFile.type.startsWith('image')"
+            [src]="form.mediaPreview" 
+            alt="Media preview" 
+            class="media-preview" />
+          
+          <!-- Video preview -->
+          <video 
+            *ngIf="form.mediaFile && form.mediaFile.type.startsWith('video')"
+            [src]="form.mediaPreview" 
+            controls 
+            class="media-preview video-preview">
+          </video>
+
+          <button class="remove-media" (click)="removeMedia()">
+            Remove
+          </button>
+        </div>
+
+        <label class="upload-label" *ngIf="!form.mediaPreview">
+          <input 
+            type="file" 
+            accept="image/*,video/mp4,video/quicktime" 
+            (change)="onFileSelected($event)" 
+            hidden />
+          <div class="upload-placeholder">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>Add photo or short video</span>
+          </div>
+        </label>
+      </div>
+
+      <!-- Interest & Goal -->
+      <div class="select-row">
+        <select [(ngModel)]="form.interest" class="select-input">
+          <option value="">Interest (optional)</option>
+          <option *ngFor="let i of interests" [value]="i">{{ i }}</option>
+        </select>
+
+        <select [(ngModel)]="form.goal" class="select-input">
+          <option value="">Goal (optional)</option>
+          <option *ngFor="let g of goals" [value]="g">{{ g }}</option>
+        </select>
+      </div>
+
+      <!-- Tags -->
+      <input 
+        [(ngModel)]="form.tags"
+        placeholder="Tags (comma or space separated) e.g. #practice #collab #music"
+        class="tags-input" />
+
+      <!-- Submit area -->
+      <div class="submit-row">
+        <button 
+          class="btn submit-btn" 
+          [disabled]="isPostDisabled"
+          (click)="postVibe()">
+          Post Vibe
+        </button>
+        <small class="approval-note">
+          Vibes are reviewed by admins before going public
+        </small>
+      </div>
+      <div class="visibility-section mt-4">
+  <label class="form-label fw-semibold">Visibility</label>
+  <select [(ngModel)]="form.visibility" class="form-select">
+    <option value="PUBLIC">Public – visible to everyone</option>
+    <option value="PRIVATE">Private – visible only to my connections</option>
+  </select>
+</div>
+    </div>
+  </div>
+</div>

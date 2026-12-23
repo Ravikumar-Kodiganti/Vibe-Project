@@ -1,0 +1,66 @@
+<div class="account-panel">
+
+  <!-- Profile header -->
+  <div class="profile-header">
+    <img 
+      [src]="user.avatarUrl" 
+      alt="{{user.name}} profile picture" 
+      class="avatar-large" />
+
+    <div class="profile-info">
+      <h4 class="name">{{ user.name }}</h4>
+      <div class="username">{{ user.username }}</div>
+      <div class="location" *ngIf="user.location">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        {{ user.location }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Bio -->
+  <p class="bio">{{ user.bio }}</p>
+
+  <!-- Joined date -->
+  <div class="joined">
+    {{ user.joinedDate }}
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-item" (click)="viewMyVibes()" role="button" tabindex="0">
+      <strong>{{ user.vibesCount }}</strong>
+      <span>Vibes</span>
+    </div>
+    <div class="stat-item" (click)="viewMyVibes()" role="button" tabindex="0">
+      <strong>{{ user.connectionsCount }}</strong>
+      <span>Connections</span>
+    </div>
+  </div>
+
+  <!-- Interests tags -->
+  <div class="interests">
+    <h5>Interests & Goals</h5>
+    <div class="tags">
+      <span class="tag" *ngFor="let interest of user.interests">
+        #{{ interest }}
+      </span>
+    </div>
+    <button class="edit-tags-btn small" (click)="editInterests()">
+      Edit interests
+    </button>
+  </div>
+
+  <!-- Action buttons -->
+  <div class="actions">
+    <button class="btn primary" (click)="editProfile()">
+      Edit Profile
+    </button>
+    <button class="btn outline" (click)="openSettings()">
+      Settings
+    </button>
+  </div>
+
+</div>

@@ -1,0 +1,43 @@
+<div class="chat-panel">
+  <div class="header">
+    <h4>Messages</h4>
+    <button class="new-chat-btn" title="New message">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div class="chat-list">
+    <div 
+      class="chat-item" 
+      *ngFor="let chat of recentChats" 
+      (click)="openChat(chat)"
+      [class.unread]="chat.unreadCount > 0"
+    >
+      <div class="avatar-wrapper">
+        <img [src]="chat.avatar" alt="{{chat.name}}" class="avatar" />
+        <span *ngIf="chat.isOnline && !chat.isGroup" class="online-indicator"></span>
+        <span *ngIf="chat.isGroup" class="group-indicator">Group</span>
+      </div>
+
+      <div class="chat-info">
+        <div class="name-line">
+          <span class="name">{{ chat.name }}</span>
+          <span class="time">{{ chat.lastMessageTime }}</span>
+        </div>
+        <p class="preview">{{ getLastMessagePreview(chat.lastMessage) }}</p>
+      </div>
+
+      <div class="unread-badge" *ngIf="chat.unreadCount > 0">
+        {{ chat.unreadCount }}
+      </div>
+    </div>
+
+    <div class="no-chats" *ngIf="recentChats.length === 0">
+      <p>No recent conversations</p>
+      <button class="start-chat-btn">Start a new chat</button>
+    </div>
+  </div>
+</div>

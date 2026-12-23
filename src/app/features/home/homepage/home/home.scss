@@ -1,0 +1,67 @@
+.home-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr 240px;
+  min-height: 100vh;
+  background: #f8f9fa;
+
+  @media (max-width: 1024px) { grid-template-columns: 220px 1fr; }
+  @media (max-width: 768px)  { grid-template-columns: 1fr; }
+}
+
+.sidebar-left, .sidebar-right {
+  background: white;
+  padding: 16px;
+  overflow-y: auto;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.sidebar-left  { border-right: 1px solid #e9ecef; }
+.sidebar-right {
+  border-left: 1px solid #e9ecef;
+
+  @media (max-width: 1024px) {
+    display: none;
+  }
+}
+
+.main-content {
+  padding: 24px;
+
+  .feed-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 12px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s;
+
+      &.active {
+        background: #6366f1;
+        color: white;
+      }
+    }
+  }
+}
+
+.vibe-card, .panel {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+/* ... rest of shared styles (avatar, badges, etc.) as before ... */

@@ -1,0 +1,35 @@
+<div class="home-layout">
+
+  <aside class="sidebar-left">
+    <app-account-panel></app-account-panel>
+    <!--<app-search-filter-panel></app-search-filter-panel>-->
+    <app-chat-panel></app-chat-panel>
+  </aside>
+
+  <main class="main-content">
+    <div class="feed-tabs">
+      <button 
+        class="btn" 
+        [class.active]="activeFeed === 'connections'" 
+        (click)="switchFeed('connections')">
+        Connections' Vibes
+      </button>
+      <button 
+        class="btn" 
+        [class.active]="activeFeed === 'suggested'" 
+        (click)="switchFeed('suggested')">
+        Suggested Vibes
+      </button>
+    </div>
+
+    <app-connections-feed *ngIf="activeFeed === 'connections'"></app-connections-feed>
+    <app-suggested-feed    *ngIf="activeFeed === 'suggested'"></app-suggested-feed>
+
+    <app-make-vibe></app-make-vibe>
+  </main>
+
+  <aside class="sidebar-right">
+    <!-- optional future content -->
+  </aside>
+
+</div>
